@@ -1,0 +1,135 @@
+/* GLOBAL
+----------------------- */
+
+body{
+    background-color: rgb(245, 247, 248) !important;
+}
+div,form{
+    border-radius: 8px;
+}
+/* .nav-link,.navbar-brand{
+    color: white !important; 
+} */
+.main-wraper{
+    width: 80%;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.flexing{
+    display: flex;
+    justify-content: center;
+ 
+}
+
+.flexing > *{
+    margin: 20px;
+   
+
+}
+
+.sidebar{
+    height: 900px;
+    background-color: white; 
+    width: 30%;
+}
+
+.main-content{
+    width: 70%;
+
+}
+
+
+
+.main-content > *:not(last-of-type){
+    margin-bottom: 20px;
+}
+
+/* GLOBAL
+------------------------ */
+
+
+.create-post-form{
+    background-color: white;
+    padding: 40px;
+    border: 1px solid rgb(197, 197, 197); 
+    -webkit-box-shadow: 5px 5px 5px 1px #ececec; 
+    box-shadow: 5px 5px 5dvi 1px #ececec; 
+
+}
+
+textarea.form-control {
+    height: 50px;
+}
+
+.btn-submit{
+    background-color: rgb(0, 162, 255);
+    color: white;
+    padding: 5px 20px;
+    border: none;
+    margin-top: 10px;
+     border-radius: 10px;
+   
+}
+.main-wraper h1{
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 0;
+    font-weight: 300;
+    color: rgb(92, 92, 92);
+    /* background-color: white; */
+    /* background-color: rgb(78, 78, 78); */
+    /* color: white; */
+    padding: 20px;
+    width: 97%;
+    margin: 0 auto 20px auto;
+    border-radius: 10px;
+
+}
+.post{
+    background-color: white;
+    padding: 40px;
+    border: 1px solid rgb(197, 197, 197); 
+    -webkit-box-shadow: 5px 5px 5px 1px #ececec; 
+    box-shadow: 5px 5px 5dvi 1px #ececec; 
+    position: relative;
+
+}
+
+.post:not(last-of-type){
+    margin-bottom: 10px;
+}
+
+.post p{
+    margin: 0;
+}
+
+.post-data{
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+
+}
+
+.likes{
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.likes > *{
+    margin-right: 10px;
+}
+
+.like_btn,.unlike_btn{
+    border: none;
+    background-color: rgb(0, 162, 255);
+    color: white;
+    border-radius: 10px;
+    padding: 5px 20px;
+}
+
+.hidden{
+    display: none;
+}

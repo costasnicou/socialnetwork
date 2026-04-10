@@ -1,0 +1,65 @@
+{% extends "network/layout.html" %}
+
+
+     
+{% block body %}
+    <main class="main">
+        <div class="main-wraper">
+            <h1>Social Wall - All Posts</h1>
+            <div class="flexing">          
+
+                <!-- <div class="sidebar">
+
+                </div> -->
+
+                <div class="main-content">
+                    {% if user.is_authenticated %}
+                   <form class="create-post-form" action="" method="POST">
+                        {% csrf_token %}
+                        <label for="content">{{postform.content.label}}</label>
+                        {{ postform.content }}
+                        <input class="btn-submit" name="add_new_post" type="submit" value="Post">
+                    </form>    
+                    {% endif %}
+                         <!-- 
+                                Each post should include the username of the poster, the post content itself, the date and 
+                                time at which the post was made, and the number of “likes” the post has (this will be 0 for
+                                all posts until you implement the ability to “like” a post later).  -->
+
+                  
+                    <div class="all_posts">
+                       
+                        {% for post in all_posts %}
+                        <div class="post">
+                            <p>{{post.content}}</p>
+                            <p class="post-data">Posted by {{post.user.username}} - At {{post.creation_date}}</p>
+                            <div class="likes">
+                                {% if user.is_authenticated %}
+                               
+                                    <button id="unlike_btn-{{post.id}}" onclick="unlike({{post.id}},{{post.likes.count}})" data-id="{{post.id}}" 
+                                    class="unlike_btn  {% if post.liked == False %}  hidden {% elif post.liked %}  {% else %} hidden {% endif %} " >Unlike
+                                    </button> 
+                               
+                                    <button id="like_btn-{{post.id}}" onclick="addlike({{post.id}},{{post.likes.count}})" data-id="{{post.id}}" class="like_btn {% if post.liked %}  hidden {% elif not post.liked %} {% endif %}">Like</button> 
+                               
+                                {% endif %} 
+                                <p>Likes <span id="post-{{post.id}}" class="likecount">{% if post.likes.count != 0 %}{{post.likes.count}}{% else %}0{% endif %}</span></p>
+                            </div>
+                           
+                        </div>
+                        {% empty %}
+                            
+                                <p style="text-align: center;">No posts to show</p>             
+
+                        
+                        
+                        {% endfor %}
+
+                        
+                    </div>
+                </div>
+             </div>
+        </div>
+    </main>
+   
+{% endblock %}
