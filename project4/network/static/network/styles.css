@@ -7,9 +7,9 @@ body{
 div,form{
     border-radius: 8px;
 }
-/* .nav-link,.navbar-brand{
+.nav-link,.navbar-brand{
     color: white !important; 
-} */
+}
 .main-wraper{
     width: 80%;
     margin: 0 auto;
@@ -36,8 +36,9 @@ div,form{
 
 .main-content{
     width: 70%;
-
+    margin: 0 auto;
 }
+
 
 
 
@@ -97,7 +98,7 @@ textarea.form-control {
 }
 
 .post:not(last-of-type){
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 .post p{

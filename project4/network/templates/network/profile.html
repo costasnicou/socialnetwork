@@ -1,0 +1,73 @@
+{% extends 'network/layout.html' %}
+{% block title %} Profile {% endblock %}
+{% block body %}
+
+<!--3) Profile Page: Clicking on a username should load that user’s profile page. This page should:
+
+a)Display the number of followers the user has, as well as the number of people that the user follows.
+b)Display all of the posts for that user, in reverse chronological order.
+
+c)For any other user who is signed in, this page should also display a “Follow” or “Unfollow”
+button that will let the current user toggle whether or not they are following this user’s posts. 
+Note that this only applies to any “other” user: a user should not be able to follow themselves.
+-->
+<main class="main">
+    <div class="main-wraper">
+        <h1>Profile @{{profile_user}}</h1>
+        <div class="main-content">
+        <!-- <!--4) Following: The “Following” link in the navigation bar should take the user to a page where 
+        they see all posts made by users that the current user follows.
+
+        a)This page should behave just as the “All Posts” page does, just with a more limited set of posts.
+        b)This page should only be available to users who are signed in.
+
+        --> 
+        <div class="social-info">
+
+            <h3>Info</h3>
+        
+            <div class="social-functionality">
+                <p><strong>Followers: </strong>{{followers}}</p> 
+                <p><strong>Follow: </strong>  {{follows}} </p>
+                <form action="" class="follow-form" method="POST">
+                    {% csrf_token %}
+                    <button class="follow-btn {% if hasfollower == True %} hidden {% else %} {% endif %} " name="follow-btn">Follow</button>
+                    <button class="unfollow-btn {% if hasfollower == False %} hidden {% endif %}" name="unfollow-btn">Unfollow</button>
+                </form>
+            </div>
+        </div>
+           
+
+            <div class="all_posts">
+                <h2>Posts</h2>
+                {% for post in user_posts %}
+                    <div class="post">
+                        <p>{{post.content}}</p>
+                        <p class="post-data">Posted by <a href="{% url 'profile' profile_user %}">{{profile_user}}</a> - At {{post.creation_date}}</p>
+                        <div class="likes">
+                            {% if user.is_authenticated %}
+                            
+                                <button id="unlike_btn-{{post.id}}" onclick="unlike({{post.id}},{{post.likes.count}})" data-id="{{post.id}}" 
+                                class="unlike_btn  {% if post.liked == False %}  hidden {% elif post.liked %}  {% else %} hidden {% endif %} " >Unlike
+                                </button> 
+                            
+                                <button id="like_btn-{{post.id}}" onclick="addlike({{post.id}},{{post.likes.count}})" data-id="{{post.id}}" class="like_btn {% if post.liked %}  hidden {% elif not post.liked %} {% endif %}">Like</button> 
+                            
+                            {% endif %} 
+                            <p>Likes <span id="post-{{post.id}}" class="likecount">{% if post.likes.count != 0 %}{{post.likes.count}}{% else %}0{% endif %}</span></p>
+                        </div>
+                        
+                    </div>
+                {% empty %}
+                        
+                    <p style="text-align: center;">No posts to show</p>             
+
+                        
+                        
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

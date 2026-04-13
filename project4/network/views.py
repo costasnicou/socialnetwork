@@ -7,6 +7,7 @@ from .forms import PostForm
 from .models import User,Post,Profile
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth.decorators import login_required
 
 
 def like(request,postid):
@@ -82,6 +83,58 @@ def index(request):
         "postform":postform,
     })
 
+@login_required
+def profile(request,profile_user):
+    username= User.objects.get(username=profile_user)
+    
+    if not Profile.objects.filter(user=username).exists():
+        new_profile = Profile(user=username)
+        new_profile.save()
+   
+    user_posts = Post.objects.filter(user=username)
+    profile = Profile.objects.get(user=username)
+    follows = profile.following.count()
+    followers = username.followers.all().count()
+   
+    
+    if request.method == "POST":
+        if "follow-btn" in request.POST:
+            if not Profile.objects.filter(user=request.user).exists():
+                new_follower_profile = Profile(user=request.user)
+                new_follower_profile.save()
+                
+            thefollower = User.objects.get(username=request.user)
+            followerprofile = Profile.objects.get(user=thefollower)
+            followerprofile.following.add(username)
+          
+            
+            
+
+        if "unfollow-btn" in request.POST:
+            thefollower = User.objects.get(username=request.user)
+            followerprofile = Profile.objects.get(user=thefollower)
+            followerprofile.following.remove(username)
+         
+          
+        return HttpResponseRedirect(reverse('profile',args={profile_user:username}))
+            
+
+    hasfollower = False
+
+    if request.user.is_authenticated:
+        if Profile.objects.filter(user=request.user).exists():
+            followerprofile = Profile.objects.get(user=request.user)
+            hasfollower = followerprofile.following.filter(id=username.id).exists()
+        
+    
+    return render(request,"network/profile.html",{
+        "profile_user":profile_user,
+        "profile":profile,
+        "followers":followers,
+        "follows":follows,
+        "hasfollower":hasfollower,
+        "user_posts":user_posts,
+    })
 
 def login_view(request):
     if request.method == "POST":
