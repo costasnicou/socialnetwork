@@ -6,7 +6,6 @@ from django.urls import reverse
 from .forms import PostForm
 from .models import User,Post,Profile
 from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
 
 
@@ -91,7 +90,7 @@ def profile(request,profile_user):
         new_profile = Profile(user=username)
         new_profile.save()
    
-    user_posts = Post.objects.filter(user=username)
+    user_posts = Post.objects.filter(user=username).order_by('-creation_date')
     profile = Profile.objects.get(user=username)
     follows = profile.following.count()
     followers = username.followers.all().count()
