@@ -34,3 +34,12 @@
     align-self: center;
     border-radius: 8px;
 }
+
+.unfollow-btn,.unlike_btn{
+    background-color: rgb(255, 81, 0);
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    align-self: center;
+    border-radius: 8px;
+}

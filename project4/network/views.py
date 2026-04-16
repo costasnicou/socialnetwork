@@ -106,9 +106,7 @@ def profile(request,profile_user):
             thefollower = User.objects.get(username=request.user)
             followerprofile = Profile.objects.get(user=thefollower)
             followerprofile.following.add(username)
-          
-            
-            
+                       
 
         if "unfollow-btn" in request.POST:
             thefollower = User.objects.get(username=request.user)
