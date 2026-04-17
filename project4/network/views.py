@@ -117,11 +117,15 @@ def profile(request,profile_user):
             
 
     hasfollower = False
+    profileowner = False
 
     if request.user.is_authenticated:
         if Profile.objects.filter(user=request.user).exists():
             followerprofile = Profile.objects.get(user=request.user)
             hasfollower = followerprofile.following.filter(id=username.id).exists()
+
+        if request.user.username == profile_user:
+            profileowner = True
         
     
     return render(request,"network/profile.html",{
@@ -131,6 +135,7 @@ def profile(request,profile_user):
         "follows":follows,
         "hasfollower":hasfollower,
         "user_posts":user_posts,
+        "profileowner":profileowner,
     })
 
 def login_view(request):

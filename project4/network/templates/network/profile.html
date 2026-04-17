@@ -27,8 +27,8 @@ Note that this only applies to any “other” user: a user should not be able t
                 <p><strong>Follow: </strong>  {{follows}} </p>
                 <form action="" class="follow-form" method="POST">
                     {% csrf_token %}
-                    <button class="follow-btn {% if hasfollower == True %} hidden {% else %} {% endif %} " name="follow-btn">Follow</button>
-                    <button class="unfollow-btn {% if hasfollower == False %} hidden {% endif %}" name="unfollow-btn">Unfollow</button>
+                    <button class="follow-btn {% if hasfollower == True %}  hidden {% elif profileowner %} hidden {% else %} {% endif %} " name="follow-btn">Follow</button>
+                    <button class="unfollow-btn {% if hasfollower == False %} hidden {% elif profileowner %} hidden {% endif %}" name="unfollow-btn">Unfollow</button>
                 </form>
             </div>
         </div>
