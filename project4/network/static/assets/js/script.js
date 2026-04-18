@@ -1,6 +1,6 @@
 function addlike(postid,likecount){
     // document.body.style.backgroundColor="red";
-    const countelem = document.querySelector(`#post-${postid}`);
+    const countelem = document.querySelector(`#like-${postid}`);
     const unlikebtn = document.querySelector(`#unlike_btn-${postid}`);
     const likebtn = document.querySelector(`#like_btn-${postid}`);
 
@@ -25,7 +25,7 @@ function addlike(postid,likecount){
 
 function unlike(postid,likecount){
     // document.body.style.backgroundColor="red";
-    const countelem = document.querySelector(`#post-${postid}`);
+    const countelem = document.querySelector(`#like-${postid}`);
     const unlikebtn = document.querySelector(`#unlike_btn-${postid}`);
     const likebtn = document.querySelector(`#like_btn-${postid}`);
 

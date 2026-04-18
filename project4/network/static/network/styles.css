@@ -7,6 +7,14 @@ body{
     color: rgb(88, 88, 88);
     font-family: "Roboto", sans-serif !important;
 }
+p{
+    font-weight: 300;
+}
+
+a:link, a:visited{
+    color: rgb(224, 224, 224);
+    font-weight: bold;
+ }
 h2{
     font-weight: 300;
 }
@@ -16,10 +24,29 @@ div,form{
 .nav-link,.navbar-brand{
     color: white !important; 
 }
+.main{
+    min-height: 850px;
+    background-color: rgb(41, 41, 41);
+    color: white;
+}
 .main-wraper{
     width: 80%;
     margin: 0 auto;
     padding: 40px;
+}
+
+.loginregister-wraper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 700px;
+    width: 100%;
+}
+
+.loginregister-wraper form {
+    width: 60%;
+    text-align: center;
 }
 
 .flexing{
@@ -58,10 +85,12 @@ div,form{
 
 .create-post-form,.edit-post-form{
      background-color: rgb(254, 254, 254);
+     
     padding: 30px;
     border: 1px solid rgb(197, 197, 197); 
-    -webkit-box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
-    box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
+    -webkit-box-shadow: 1.5px 1.5px 1.5px 1px #222222; 
+    box-shadow: 1.5px 1.5px 1.5px 1px #222222; 
+     background-color: rgb(27, 27, 27); 
     position: relative;
 
 }
@@ -70,6 +99,21 @@ div,form{
 }
 textarea.form-control {
     height: 80px;
+    background-color: rgb(41, 41, 41);
+     color: rgb(224, 224, 224);
+      font-weight: 300;
+
+}
+
+textarea.form-control:focus{
+    background-color: rgb(41, 41, 41);
+    color: rgb(224, 224, 224);
+    font-weight: 300;
+    border-color: #ff9469;
+}
+
+textarea::placeholder{
+    color: rgb(224, 224, 224) !important;
 }
 
 .btn-submit{
@@ -81,34 +125,47 @@ textarea.form-control {
      border-radius: 10px;
    
 }
-.main-wraper h1{
+.main-wraper h1 {
     text-align: center;
     margin-bottom: 20px;
     margin-top: 0;
     font-weight: 300;
-    color: rgb(100, 117, 156);
-    /* background-color: white; */
-    /* background-color: rgb(78, 78, 78); */
-    /* color: white; */
+    color: white;
     padding: 20px;
     width: 97%;
-    margin: 0 auto 20px auto;
+    margin: 0 auto 0 auto;
     border-radius: 10px;
     font-weight: 300 !important;
-
 }
 .post{
     background-color: rgb(254, 254, 254);
     padding: 30px;
     border: 1px solid rgb(197, 197, 197); 
-    -webkit-box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
-    box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
+    -webkit-box-shadow: 1.5px 1.5px 1.5px 1px #1b1b1b; 
+    box-shadow: 1.5px 1.5px 1.5px 1px #1b1b1b; 
     position: relative;
+    background-color: rgb(27, 27, 27);
+    color: rgb(224, 224, 224);
+    transition: all .4s;
+    
+   
+}
 
+.post:hover{
+     border-color: #ff9469;
+}
+
+.post p a:link,.post p a:visited{
+    color: rgb(224, 224, 224);
+    text-decoration: underline;
 }
 
 .post:not(last-of-type){
-    margin-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.post:first-of-type{
+     margin-top: 25px;
 }
 
 .post p{
@@ -145,8 +202,9 @@ textarea.form-control {
 }
 .edit_btn{
      border: none;
-    background-color: rgb(102, 102, 102);
+    background-color: rgb(17, 17, 17);
     color: white;
+    border: 1px solid white;
     border-radius: 10px;
     padding: 5px 20px;
     margin-left: 10px;
@@ -163,15 +221,61 @@ textarea.form-control {
 }
 .pagination-step:link,.pagination-step:visited{
     margin-right: 5px;
-    background-color: rgb(95, 128, 170);
-    color: white;
+    background-color: rgb(12, 12, 12);
+    color: rgb(207, 207, 207);
     padding: 5px 10px;
-    border-radius: 4px;
+    border-radius: 10px;
     display: inline-block;
+    border: 1px solid rgb(61, 61, 61);
+    font-weight: 300;
+    transition: all .3s;
     
 }
 
 .pagination-step:hover{
-    background-color: rgb(86, 114, 151);
+    background-color: rgb(238, 238, 238);
+    color: black;
     text-decoration: underline;
+    /* font-weight: 400; */
+}
+
+.footer{
+    height: 80px;
+    background-color: rgb(81, 108, 145);
+    background-color: rgb(27, 27, 27);
+    display: flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.footer p{
+    margin: 0;
+}
+
+.footer p a:link,.footer p a:visited{
+    font-weight: bold;
+    color: white;
+}
+
+input.form-control{
+    background-color: rgb(27, 27, 27) !important;
+    color: rgb(224, 224, 224) !important;
+    font-weight: 300 !important;
+
+}
+
+input.form-control:focus{
+    background-color: rgb(27, 27, 27) !important;
+    color: rgb(224, 224, 224) !important;
+    font-weight: 300 !important;
+    /* outline: 1px solid white; */
+    border-color: #ff9469;
+    box-shadow: none;
+}
+
+input.form-control::placeholder{
+    color: rgb(224, 224, 224) !important;
+    font-weight: 300 !important;
 }

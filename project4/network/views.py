@@ -85,13 +85,26 @@ def like(request,postid):
    
     return JsonResponse({"message": "Like added!"})
 
+@csrf_exempt
 def save_edited_post(request,postid):
     # all_posts = Post.objects.all().order_by('-creation_date')
     post = Post.objects.get(id=postid)
-    if request.method == "GET":
-        return JsonResponse({"postid":post.id,"postcontent":post.content})
-    else:
-        pass
+    if request.method == "POST":
+        if f'save-edited-post-{post.id}' in request.POST:
+            post.editpostform=EditPostForm(request.POST)
+            if post.editpostform.is_valid():
+                valid_post_data = post.editpostform.cleaned_data
+                post.content = post.editpostform.cleaned_data["content"]
+                post.creation_date = post.creation_date
+                post.user = request.user
+                post.save()   
+                return JsonResponse({
+                    "status": "success",
+                    "content": post.content,
+                    "post_id": post.id,
+                    "post_date":  post.creation_date.strftime("%Y-%m-%d %H:%M:%S"),
+                    "post_user": post.user.username,
+                })
 
 def unlike(request,postid):
     post = Post.objects.get(pk=postid)
@@ -116,32 +129,13 @@ def unlike(request,postid):
    
     return JsonResponse({"message": "Like removed!"})
 
-@csrf_exempt
+
 def index(request):
     postform = PostForm()     
     all_posts = Post.objects.all().order_by('-creation_date')
     editpostform = EditPostForm()
     for post in all_posts:
         post.editpostform = EditPostForm(initial={"content":post.content})
-        postid = post.id
-        if request.method == "POST":
-            if f'save-edited-post-{post.id}' in request.POST:
-                post.editpostform=EditPostForm(request.POST)
-                if post.editpostform.is_valid():
-                    valid_post_data = post.editpostform.cleaned_data
-                    post.content = post.editpostform.cleaned_data["content"]
-                    post.creation_date = post.creation_date
-                    post.user = request.user
-                    post.save()   
-                    return JsonResponse({
-                        "status": "success",
-                        "content": post.content,
-                        "post_id": post.id,
-                        "post_date":  post.creation_date.strftime("%Y-%m-%d %H:%M:%S"),
-                        "post_user": post.user.username,
-                    })
-                   
-
 
     already_liked = False
     paginator = Paginator(all_posts, 10) # Show 10 per page.
@@ -156,9 +150,7 @@ def index(request):
                 valid_post_data = postform.cleaned_data
                 newpost = Post(user=request.user,content=valid_post_data["content"])
                 newpost.save()
-                return HttpResponseRedirect(reverse("index"))
-
-            
+                return HttpResponseRedirect(reverse("index"))      
 
     for post in page_obj:
         
@@ -185,6 +177,9 @@ def profile(request,profile_user):
         new_profile.save()
    
     user_posts = Post.objects.filter(user=username).order_by('-creation_date')
+    editpostform = EditPostForm()
+    for post in user_posts:
+        post.editpostform = EditPostForm(initial={"content":post.content})
     profile = Profile.objects.get(user=username)
     follows = profile.following.count()
     followers = username.followers.all().count()
@@ -254,9 +249,11 @@ def profile(request,profile_user):
 @login_required
 def following(request):
     current_user = request.user 
+    if not Profile.objects.filter(user=current_user).exists():
+        new_profile = Profile(user=current_user)
+        new_profile.save()
     profile = Profile.objects.get(user=current_user)
     following_profiles = profile.following.all()
-    # following_user=profile.following.
     profile_posts = None
     all_posts=[]
     for following_profile in following_profiles:

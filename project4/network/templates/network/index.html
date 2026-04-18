@@ -39,7 +39,7 @@
 
                                
                                 {% endif %} 
-                                <p><i class="fa-solid fa-heart"></i> <span id="post-{{post.id}}" class="likecount">{% if post.likes.count != 0 %}{{post.likes.count}}{% else %}0{% endif %}</span></p>
+                                <p><i class="fa-solid fa-heart"></i> <span id="like-{{post.id}}" class="likecount">{% if post.likes.count != 0 %}{{post.likes.count}}{% else %}0{% endif %}</span></p>
                                     
                                 {% if user.is_authenticated %}
                                     {% if request.user == post.user %}
@@ -53,7 +53,7 @@
                            
                         </div>
 
-                        <form  class="edit-post-form hidden" id="edit-form-{{post.id}}" method="POST"  >
+                        <form action="{% url 'save_edited_post' post.id %}"  class="edit-post-form hidden" id="edit-form-{{post.id}}" method="POST"  >
                             {% csrf_token %}
                             {{post.editpostform.content}}
                                                 

@@ -47,16 +47,16 @@ document.addEventListener('DOMContentLoaded', function () {
             form.classList.add("hidden");
             post.classList.remove("hidden");
             post.firstElementChild.innerText = content;
-            const formData = new FormData(this);
-            formData.append(`save-edited-post-${postId}`,"True");
+            const formcontent = new FormData(this);
+            formcontent.append(`save-edited-post-${postId}`,"True");
            
-            fetch("/", {
+            fetch(`/save_edited_post/${postId}`, {
                 method: "POST",
-                body: formData,
+                body: formcontent
             })
             .then(response => response.json())
             .then(data => console.log(data))
-            .catch(err => console.error(err));;
+            .catch(err => console.error(err));
         
         });
     });
