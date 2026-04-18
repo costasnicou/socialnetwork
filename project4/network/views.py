@@ -6,9 +6,11 @@ from django.urls import reverse
 from .forms import PostForm,EditPostForm
 from .models import User,Post,Profile
 from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 import datetime
+
 def login_view(request):
     if request.method == "POST":
 
@@ -83,6 +85,14 @@ def like(request,postid):
    
     return JsonResponse({"message": "Like added!"})
 
+def save_edited_post(request,postid):
+    # all_posts = Post.objects.all().order_by('-creation_date')
+    post = Post.objects.get(id=postid)
+    if request.method == "GET":
+        return JsonResponse({"postid":post.id,"postcontent":post.content})
+    else:
+        pass
+
 def unlike(request,postid):
     post = Post.objects.get(pk=postid)
     user = request.user
@@ -106,12 +116,32 @@ def unlike(request,postid):
    
     return JsonResponse({"message": "Like removed!"})
 
+@csrf_exempt
 def index(request):
     postform = PostForm()     
     all_posts = Post.objects.all().order_by('-creation_date')
     editpostform = EditPostForm()
     for post in all_posts:
         post.editpostform = EditPostForm(initial={"content":post.content})
+        postid = post.id
+        if request.method == "POST":
+            if f'save-edited-post-{post.id}' in request.POST:
+                post.editpostform=EditPostForm(request.POST)
+                if post.editpostform.is_valid():
+                    valid_post_data = post.editpostform.cleaned_data
+                    post.content = post.editpostform.cleaned_data["content"]
+                    post.creation_date = post.creation_date
+                    post.user = request.user
+                    post.save()   
+                    return JsonResponse({
+                        "status": "success",
+                        "content": post.content,
+                        "post_id": post.id,
+                        "post_date":  post.creation_date.strftime("%Y-%m-%d %H:%M:%S"),
+                        "post_user": post.user.username,
+                    })
+                   
+
 
     already_liked = False
     paginator = Paginator(all_posts, 10) # Show 10 per page.
@@ -127,6 +157,8 @@ def index(request):
                 newpost = Post(user=request.user,content=valid_post_data["content"])
                 newpost.save()
                 return HttpResponseRedirect(reverse("index"))
+
+            
 
     for post in page_obj:
         
@@ -240,7 +272,6 @@ def following(request):
         if request.user in user_post.likes.all():
             user_post.liked = True
         else:
-            # print(f"User has not liked the post {post.id}")
             user_post.liked = False
     return render(request, "network/following.html",{
        "all_posts":all_posts,

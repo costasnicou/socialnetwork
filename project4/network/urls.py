@@ -12,6 +12,7 @@ urlpatterns = [
     path("unlike/<int:postid>",views.unlike,name="unlike"),
     path("profile/<str:profile_user>",views.profile,name="profile"),
     path("following",views.following,name="following"),
+    path("save_edited_post/<int:postid>",views.save_edited_post,name="save_edited_post"),
 
 
 ]

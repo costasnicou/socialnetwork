@@ -34,4 +34,33 @@ document.addEventListener('DOMContentLoaded', function () {
             
         }
     });
+
+    const editPostForms = document.querySelectorAll('.edit-post-form');
+    editPostForms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const postId = this.id.split('-').pop(); 
+            // const parent = form;
+            const content = this.querySelector("textarea").value;
+            const post = document.querySelector(`#post-${postId}`);
+            form.classList.add("hidden");
+            post.classList.remove("hidden");
+            post.firstElementChild.innerText = content;
+            const formData = new FormData(this);
+            formData.append(`save-edited-post-${postId}`,"True");
+           
+            fetch("/", {
+                method: "POST",
+                body: formData,
+            })
+            .then(response => response.json())
+            .then(data => console.log(data))
+            .catch(err => console.error(err));;
+        
+        });
+    });
+
+
+    
 });

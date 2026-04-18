@@ -53,12 +53,11 @@
                            
                         </div>
 
-                        <form action="" class="edit-post-form hidden" id="edit-form-{{post.id}}" >
+                        <form  class="edit-post-form hidden" id="edit-form-{{post.id}}" method="POST"  >
                             {% csrf_token %}
                             {{post.editpostform.content}}
-                             <!-- VERY IMPORTANT: identify which post -->
-                            
-                            <input class="btn-submit" type="submit" value="Save">
+                                                
+                            <input id="edit-save-{{post.id}}" class="btn-submit" name="save-edited-post-{{post.id}}" type="submit" value="Save">
                         </form>
                         {% empty %}
                             
