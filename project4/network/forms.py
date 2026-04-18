@@ -7,3 +7,9 @@ class PostForm(forms.Form):
         required=True,
         widget=forms.Textarea(attrs={'class':'form-style form-control', 'placeholder':"What is in your mind?" })
     )
+
+class EditPostForm(forms.Form):
+    content = forms.CharField(   
+        required=True,
+        widget=forms.Textarea(attrs={'class':'form-style form-control' })
+    )

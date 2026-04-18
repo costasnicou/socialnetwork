@@ -2,7 +2,13 @@
 ----------------------- */
 
 body{
-    background-color: rgb(245, 247, 248) !important;
+    /* background-color: rgb(252, 252, 252) !important; */
+    background-color: white !important;
+    color: rgb(88, 88, 88);
+    font-family: "Roboto", sans-serif !important;
+}
+h2{
+    font-weight: 300;
 }
 div,form{
     border-radius: 8px;
@@ -50,17 +56,20 @@ div,form{
 ------------------------ */
 
 
-.create-post-form{
-    background-color: white;
-    padding: 40px;
+.create-post-form,.edit-post-form{
+     background-color: rgb(254, 254, 254);
+    padding: 30px;
     border: 1px solid rgb(197, 197, 197); 
-    -webkit-box-shadow: 5px 5px 5px 1px #ececec; 
-    box-shadow: 5px 5px 5dvi 1px #ececec; 
+    -webkit-box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
+    box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
+    position: relative;
 
 }
-
+.edit-post-form{
+    margin-bottom: 20px;
+}
 textarea.form-control {
-    height: 50px;
+    height: 80px;
 }
 
 .btn-submit{
@@ -77,7 +86,7 @@ textarea.form-control {
     margin-bottom: 20px;
     margin-top: 0;
     font-weight: 300;
-    color: rgb(92, 92, 92);
+    color: rgb(100, 117, 156);
     /* background-color: white; */
     /* background-color: rgb(78, 78, 78); */
     /* color: white; */
@@ -85,14 +94,15 @@ textarea.form-control {
     width: 97%;
     margin: 0 auto 20px auto;
     border-radius: 10px;
+    font-weight: 300 !important;
 
 }
 .post{
-    background-color: white;
-    padding: 40px;
+    background-color: rgb(254, 254, 254);
+    padding: 30px;
     border: 1px solid rgb(197, 197, 197); 
-    -webkit-box-shadow: 5px 5px 5px 1px #ececec; 
-    box-shadow: 5px 5px 5dvi 1px #ececec; 
+    -webkit-box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
+    box-shadow: 1.5px 1.5px 1.5px 1px #ececec; 
     position: relative;
 
 }
@@ -105,11 +115,10 @@ textarea.form-control {
     margin: 0;
 }
 
-.post-data{
+.post-data {
     position: absolute;
-    bottom: 10px;
-    right: 10px;
-
+    bottom: 25px;
+    right: 40px;
 }
 
 .likes{
@@ -123,14 +132,46 @@ textarea.form-control {
     margin-right: 10px;
 }
 
-.like_btn,.unlike_btn{
+.fa-solid.fa-heart{
+    color: red;
+}
+
+.like_btn{
     border: none;
     background-color: rgb(0, 162, 255);
     color: white;
     border-radius: 10px;
     padding: 5px 20px;
 }
+.edit_btn{
+     border: none;
+    background-color: rgb(102, 102, 102);
+    color: white;
+    border-radius: 10px;
+    padding: 5px 20px;
+    margin-left: 10px;
 
+}
 .hidden{
     display: none;
+}
+
+.pagination {
+   justify-content: center;
+   width: 60%;
+   margin: 0 auto;
+}
+.pagination-step:link,.pagination-step:visited{
+    margin-right: 5px;
+    background-color: rgb(95, 128, 170);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    
+}
+
+.pagination-step:hover{
+    background-color: rgb(86, 114, 151);
+    text-decoration: underline;
 }

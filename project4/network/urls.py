@@ -11,6 +11,7 @@ urlpatterns = [
     path("like/<int:postid>",views.like,name="like"),
     path("unlike/<int:postid>",views.unlike,name="unlike"),
     path("profile/<str:profile_user>",views.profile,name="profile"),
+    path("following",views.following,name="following"),
 
 
 ]

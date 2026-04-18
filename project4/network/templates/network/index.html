@@ -8,9 +8,7 @@
             <h1>Social Wall - All Posts</h1>
             <div class="flexing">          
 
-                <!-- <div class="sidebar">
-
-                </div> -->
+              
 
                 <div class="main-content">
                     {% if user.is_authenticated %}
@@ -21,32 +19,47 @@
                         <input class="btn-submit" name="add_new_post" type="submit" value="Post">
                     </form>    
                     {% endif %}
-                         <!-- 
-                                Each post should include the username of the poster, the post content itself, the date and 
-                                time at which the post was made, and the number of “likes” the post has (this will be 0 for
-                                all posts until you implement the ability to “like” a post later).  -->
-
+                        
                   
                     <div class="all_posts">
+                        <h2>Posts</h2>
                        
-                        {% for post in all_posts %}
-                        <div class="post">
+                        {% for post in page_obj %}
+                        <div class="post" id="post-{{post.id}}">
                             <p>{{post.content}}</p>
-                            <p class="post-data">Posted by <a href="{% url 'profile' post.user.username %}">{{post.user.username}}</a> - At {{post.creation_date}}</p>
+                            <p class="post-data">Posted by <a href="{% url 'profile' post.user.username %}">{{post.user.username}}</a> - {{post.creation_date}}</p>
                             <div class="likes">
                                 {% if user.is_authenticated %}
                                
                                     <button id="unlike_btn-{{post.id}}" onclick="unlike({{post.id}},{{post.likes.count}})" data-id="{{post.id}}" 
-                                    class="unlike_btn  {% if post.liked == False %}  hidden {% elif post.liked %}  {% else %} hidden {% endif %} " >Unlike
+                                    class="unlike_btn  {% if post.liked == False %}  hidden {% elif post.liked %}  {% else %} hidden {% endif %} " ><i class="fa-regular fa-thumbs-down"></i>
                                     </button> 
                                
-                                    <button id="like_btn-{{post.id}}" onclick="addlike({{post.id}},{{post.likes.count}})" data-id="{{post.id}}" class="like_btn {% if post.liked %}  hidden {% elif not post.liked %} {% endif %}">Like</button> 
+                                    <button id="like_btn-{{post.id}}" onclick="addlike({{post.id}},{{post.likes.count}})" data-id="{{post.id}}" class="like_btn {% if post.liked %}  hidden {% elif not post.liked %} {% endif %}"><i class="fa-regular fa-thumbs-up"></i></button> 
+
                                
                                 {% endif %} 
-                                <p>Likes <span id="post-{{post.id}}" class="likecount">{% if post.likes.count != 0 %}{{post.likes.count}}{% else %}0{% endif %}</span></p>
+                                <p><i class="fa-solid fa-heart"></i> <span id="post-{{post.id}}" class="likecount">{% if post.likes.count != 0 %}{{post.likes.count}}{% else %}0{% endif %}</span></p>
+                                    
+                                {% if user.is_authenticated %}
+                                    {% if request.user == post.user %}
+                                         <button id="{{post.id}}" class="edit_btn"><i class="fa-solid fa-pen-to-square"></i> Edit Post</button> 
+                                    {% endif %}
+
+
+                                {% endif %}
+                            
                             </div>
                            
                         </div>
+
+                        <form action="" class="edit-post-form hidden" id="edit-form-{{post.id}}" >
+                            {% csrf_token %}
+                            {{post.editpostform.content}}
+                             <!-- VERY IMPORTANT: identify which post -->
+                            
+                            <input class="btn-submit" type="submit" value="Save">
+                        </form>
                         {% empty %}
                             
                                 <p style="text-align: center;">No posts to show</p>             
@@ -56,6 +69,21 @@
                         {% endfor %}
 
                         
+                    </div>
+
+                    <div class="pagination">
+                        <span class="step-links">
+                            {% if page_obj.has_previous %}
+                               
+                                <a href="?page={{ page_obj.previous_page_number }}" class="pagination-step">Previous</a>
+                            {% endif %}
+
+                          
+                            {% if page_obj.has_next %}
+                                <a href="?page={{ page_obj.next_page_number }}" class="pagination-step">Next</a>
+                              
+                            {% endif %}
+                        </span>
                     </div>
                 </div>
              </div>

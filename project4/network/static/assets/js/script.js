@@ -20,7 +20,7 @@ function addlike(postid,likecount){
       
     
     });
-    // console.log("function works");z
+
 }
 
 function unlike(postid,likecount){
@@ -48,7 +48,7 @@ function unlike(postid,likecount){
       
     
     });
-    // console.log("function works");z
+
 }
 
 
