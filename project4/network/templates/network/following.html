@@ -1,6 +1,6 @@
 {% extends "network/layout.html" %}
-
-
+{% load tz %}
+{% block title %} Social Network - Following{% endblock %}
      
 {% block body %}
 <main class="main">
@@ -13,8 +13,8 @@
                     
         
                 <div class="post">
-                    <p>{{profile_post.content}}</p>
-                    <p class="post-data">Posted by <a href="{% url 'profile' profile_post.user.username %}">{{profile_post.user.username}}</a> - {{profile_post.creation_date}}</p>
+                    <p class="post-content">{{profile_post.content}}</p>
+                    <p class="post-data">Posted by <a href="{% url 'profile' profile_post.user.username %}">{{profile_post.user.username}}</a> - {{profile_post.creation_date|localtime}}</p>
                     <div class="likes">
                         {% if user.is_authenticated %}
                         

@@ -1,5 +1,5 @@
 {% load static %}
-
+{% load tz %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -10,43 +10,48 @@
         <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
         <link href="{% static 'network/styles.css' %}" rel="stylesheet">
         <link href="{% static 'assets/css/profile.css' %}" rel="stylesheet">
+        <link href="{% static 'assets/css/rwd.css' %}" rel="stylesheet">
 
         <script src="{% static 'assets/js/script.js' %}"></script>
         <script src="{% static 'assets/js/post-edit.js' %}"></script>
         <script src="https://kit.fontawesome.com/d495971c43.js" crossorigin="anonymous"></script>
         <script>const urlindex ="{% url 'index' %}";</script>
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
     <body>
 
-        <nav class="navbar navbar-expand justify-content-center navbar-light bg-light" style="  background-color: rgb(27, 27, 27) !important; padding: 10px 0; border-top: 20px solid rgb(20, 20, 20); border-bottom: 1px solid rgb(20, 20, 20);">
-            <a class="navbar-brand" href="{% url 'index' %}">Network</a>
-          
-            <div>
-              <ul class="navbar-nav mr-auto text-center">
-                {% if user.is_authenticated %}
+        <nav id="ext-nav" class="navbar navbar-expand justify-content-center navbar-dark bg-light" style="  background-color: rgb(27, 27, 27) !important; padding: 10px 0; border-bottom: 1px solid rgb(20, 20, 20);">
+            <a class="navbar-brand" href="{% url 'index' %}">Social Network</a>
+            <div class="ext-wraper">
+                <label for="toggle">&#9776;</label>
+                <input type="checkbox" name="checkbox" id="toggle">
+                           
+                <ul class="menu-wraper navbar-nav mr-auto text-center">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'profile' user.username %}"><strong>{{ user.username }}</strong></a>
+                        </li>
+                    {% endif %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'profile' user.username %}"><strong>{{ user.username }}</strong></a>
+                    <a class="nav-link" href="{% url 'index' %}">All Posts</a>
                     </li>
-                {% endif %}
-                <li class="nav-item">
-                  <a class="nav-link" href="{% url 'index' %}">All Posts</a>
-                </li>
-                {% if user.is_authenticated %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'following' %}">Following</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'logout' %}">Log Out</a>
-                    </li>
-                {% else %}
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'login' %}">Log In</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'register' %}">Register</a>
-                    </li>
-                {% endif %}
-              </ul>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'following' %}">Following</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'logout' %}">Log Out</a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">Log In</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'register' %}">Register</a>
+                        </li>
+                    {% endif %}
+                </ul>
+                
             </div>
           </nav>
         

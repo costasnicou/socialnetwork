@@ -1,16 +1,8 @@
 {% extends 'network/layout.html' %}
-{% block title %} Profile {% endblock %}
+{% load tz %}
+{% block title %} Profile - {{profile_user}}{% endblock %}
 {% block body %}
 
-<!--3) Profile Page: Clicking on a username should load that user’s profile page. This page should:
-
-a)Display the number of followers the user has, as well as the number of people that the user follows.
-b)Display all of the posts for that user, in reverse chronological order.
-
-c)For any other user who is signed in, this page should also display a “Follow” or “Unfollow”
-button that will let the current user toggle whether or not they are following this user’s posts. 
-Note that this only applies to any “other” user: a user should not be able to follow themselves.
--->
 <main class="main">
     <div class="main-wraper">
         <h1>Profile @{{profile_user}}</h1>
@@ -62,8 +54,8 @@ Note that this only applies to any “other” user: a user should not be able t
               
                 {% for post in page_obj %}
                     <div class="post" id="post-{{post.id}}">
-                        <p>{{post.content}}</p>
-                        <p class="post-data">Posted by <a href="{% url 'profile' profile_user %}">{{profile_user}}</a> - {{post.creation_date}}</p>
+                        <p class="post-content">{{post.content}}</p>
+                        <p class="post-data">Posted by <a href="{% url 'profile' profile_user %}">{{profile_user}}</a> - {{ post.creation_date|localtime }}</p>
                         <div class="likes">
                             {% if user.is_authenticated %}
                             
